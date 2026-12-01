@@ -56,6 +56,7 @@ nav .get{background:var(--teal);color:#08201e;padding:9px 16px;border-radius:14p
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
 .big{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:12px 24px;border-radius:18px;text-decoration:none;font-weight:900;font-size:18px;background:var(--coral);color:#2a0d07;box-shadow:0 5px 0 #c4493a;transition:transform .08s,box-shadow .08s}
 .big:active{transform:translateY(4px);box-shadow:0 1px 0 #c4493a}
+.hero-btns{width:100%;max-width:440px;margin-top:0}
 .big.ghost{background:transparent;color:var(--ink);border:2px solid var(--line);box-shadow:none}
 .stats{display:flex;flex-wrap:wrap;gap:10px 26px;margin:28px 0 0;padding:0;list-style:none}
 .stats li{font-weight:800;color:var(--muted);font-size:15px}
@@ -69,10 +70,11 @@ nav .get{background:var(--teal);color:#08201e;padding:9px 16px;border-radius:14p
 .cell:hover{transform:translateY(-6px) rotate(3deg)}
 .cell.on{box-shadow:0 8px 0 rgba(0,0,0,.28),0 0 0 3px var(--teal),0 0 28px color-mix(in srgb,var(--teal) 55%,transparent)}
 .cell b{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%) rotate(4deg);background:var(--teal);color:#08201e;font-size:clamp(9px,1vw,11px);font-weight:900;letter-spacing:.06em;padding:3px 8px;border-radius:99px;white-space:nowrap}
-.cell.brand{background:transparent;box-shadow:inset 0 0 0 3px #4a5a70}
-.cell.half{background:linear-gradient(135deg,transparent 50%,var(--teal) 50%)}
-.cell.coral{background:var(--coral);box-shadow:0 8px 0 rgba(0,0,0,.28)}
-.cell.hop{animation:hop .6s cubic-bezier(.3,1.6,.5,1)}
+.cell.logo-cell{background:#0a1422;display:grid;place-items:center;box-shadow:0 8px 0 rgba(0,0,0,.28),0 0 0 2px #4a5a70}
+.cell.logo-cell svg{width:70%;height:70%}
+.cell.more{background:var(--coral);box-shadow:0 8px 0 rgba(0,0,0,.28);display:grid;place-items:center;text-align:center;text-decoration:none;color:#2a0d07;font-weight:900;line-height:1.05;font-size:clamp(13px,2.2vw,20px);padding:6px}
+.cell.more i{display:block;font-style:normal;font-size:1.9em;line-height:.9}
+.cell.hop img{animation:hop .6s cubic-bezier(.3,1.6,.5,1)}
 @keyframes pop{from{transform:scale(.3) rotate(-20deg);opacity:0}}
 @keyframes hop{40%{transform:translateY(-14px) rotate(-6deg) scale(1.06)}}
 
@@ -135,7 +137,7 @@ h2{margin:0;font-weight:900;font-size:clamp(32px,4vw,48px);line-height:1.05;lett
 .tt .big{background:var(--ink);color:#0E1A2B;box-shadow:0 5px 0 #b9b3a7}
 .tt .big svg{width:22px;height:22px}
 .tt-art{display:flex;justify-content:center;gap:10px}
-.tt-art img{width:31%;max-width:130px;aspect-ratio:300/533;border-radius:16px;border:3px solid #0a1422;transform:rotate(-6deg)}
+.tt-art img{width:31%;max-width:130px;height:auto;aspect-ratio:300/533;object-fit:cover;border-radius:16px;border:3px solid #0a1422;transform:rotate(-6deg)}
 .tt-art img:nth-child(2){transform:translateY(-16px)}
 .tt-art img:nth-child(3){transform:rotate(6deg)}
 footer{padding-block:40px calc(40px + env(safe-area-inset-bottom,0px));color:var(--muted);font-size:15px}
@@ -174,7 +176,10 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 20px}
     <h1>Tiny studio.<span class="l2">Big fun.</span></h1>
     <p class="lede">We make <b>free games for your phone</b>: wild football, marble races, cosy cat puzzles and sand you can actually pour. Pick one, then try the next.</p>
     <div class="cta">
-      <a class="big" href="#out-now" id="heroCta">Play free now</a>
+      <div class="btns hero-btns">
+        <a class="btn gp" data-store="gp" href="#out-now">GP_SVG<span><small>GET THEM ON</small>Google Play</span></a>
+        <a class="btn ios" data-store="ios" href="#out-now">AS_SVG<span><small>GET THEM ON THE</small>App Store</span></a>
+      </div>
       <a class="big ghost" href="#coming-soon">See what's coming</a>
     </div>
     <ul class="stats">
@@ -242,8 +247,6 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 20px}
       const el = b.querySelector('[data-store="' + first + '"]');
       if (el) b.prepend(el);
     });
-    const cta = document.getElementById('heroCta');
-    cta.textContent = ios ? 'Play free on iPhone' : 'Play free on Android';
   }
 
   // icons in the hero grid hop now and then

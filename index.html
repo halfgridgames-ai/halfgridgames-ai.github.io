@@ -56,6 +56,7 @@ nav .get{background:var(--teal);color:#08201e;padding:9px 16px;border-radius:14p
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
 .big{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:12px 24px;border-radius:18px;text-decoration:none;font-weight:900;font-size:18px;background:var(--coral);color:#2a0d07;box-shadow:0 5px 0 #c4493a;transition:transform .08s,box-shadow .08s}
 .big:active{transform:translateY(4px);box-shadow:0 1px 0 #c4493a}
+.hero-btns{width:100%;max-width:440px;margin-top:0}
 .big.ghost{background:transparent;color:var(--ink);border:2px solid var(--line);box-shadow:none}
 .stats{display:flex;flex-wrap:wrap;gap:10px 26px;margin:28px 0 0;padding:0;list-style:none}
 .stats li{font-weight:800;color:var(--muted);font-size:15px}
@@ -69,10 +70,11 @@ nav .get{background:var(--teal);color:#08201e;padding:9px 16px;border-radius:14p
 .cell:hover{transform:translateY(-6px) rotate(3deg)}
 .cell.on{box-shadow:0 8px 0 rgba(0,0,0,.28),0 0 0 3px var(--teal),0 0 28px color-mix(in srgb,var(--teal) 55%,transparent)}
 .cell b{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%) rotate(4deg);background:var(--teal);color:#08201e;font-size:clamp(9px,1vw,11px);font-weight:900;letter-spacing:.06em;padding:3px 8px;border-radius:99px;white-space:nowrap}
-.cell.brand{background:transparent;box-shadow:inset 0 0 0 3px #4a5a70}
-.cell.half{background:linear-gradient(135deg,transparent 50%,var(--teal) 50%)}
-.cell.coral{background:var(--coral);box-shadow:0 8px 0 rgba(0,0,0,.28)}
-.cell.hop{animation:hop .6s cubic-bezier(.3,1.6,.5,1)}
+.cell.logo-cell{background:#0a1422;display:grid;place-items:center;box-shadow:0 8px 0 rgba(0,0,0,.28),0 0 0 2px #4a5a70}
+.cell.logo-cell svg{width:70%;height:70%}
+.cell.more{background:var(--coral);box-shadow:0 8px 0 rgba(0,0,0,.28);display:grid;place-items:center;text-align:center;text-decoration:none;color:#2a0d07;font-weight:900;line-height:1.05;font-size:clamp(13px,2.2vw,20px);padding:6px}
+.cell.more i{display:block;font-style:normal;font-size:1.9em;line-height:.9}
+.cell.hop img{animation:hop .6s cubic-bezier(.3,1.6,.5,1)}
 @keyframes pop{from{transform:scale(.3) rotate(-20deg);opacity:0}}
 @keyframes hop{40%{transform:translateY(-14px) rotate(-6deg) scale(1.06)}}
 
@@ -135,7 +137,7 @@ h2{margin:0;font-weight:900;font-size:clamp(32px,4vw,48px);line-height:1.05;lett
 .tt .big{background:var(--ink);color:#0E1A2B;box-shadow:0 5px 0 #b9b3a7}
 .tt .big svg{width:22px;height:22px}
 .tt-art{display:flex;justify-content:center;gap:10px}
-.tt-art img{width:31%;max-width:130px;aspect-ratio:300/533;border-radius:16px;border:3px solid #0a1422;transform:rotate(-6deg)}
+.tt-art img{width:31%;max-width:130px;height:auto;aspect-ratio:300/533;object-fit:cover;border-radius:16px;border:3px solid #0a1422;transform:rotate(-6deg)}
 .tt-art img:nth-child(2){transform:translateY(-16px)}
 .tt-art img:nth-child(3){transform:rotate(6deg)}
 footer{padding-block:40px calc(40px + env(safe-area-inset-bottom,0px));color:var(--muted);font-size:15px}
@@ -174,7 +176,10 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 20px}
     <h1>Tiny studio.<span class="l2">Big fun.</span></h1>
     <p class="lede">We make <b>free games for your phone</b>: wild football, marble races, cosy cat puzzles and sand you can actually pour. Pick one, then try the next.</p>
     <div class="cta">
-      <a class="big" href="#out-now" id="heroCta">Play free now</a>
+      <div class="btns hero-btns">
+        <a class="btn gp" data-store="gp" href="#out-now"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.6c-.3.3-.5.8-.5 1.4v16c0 .6.2 1.1.5 1.4L13.3 12 4 2.6Zm10.4 10.5 2.6 2.6-10.6 6.1 8-8.7Zm0-2.2-8-8.7L17 8.3l-2.6 2.6Zm3.9 4 2.8-1.6c.8-.5.8-1.9 0-2.4l-2.8-1.6-2.8 2.8 2.8 2.8Z"/></svg><span><small>GET THEM ON</small>Google Play</span></a>
+        <a class="btn ios" data-store="ios" href="#out-now"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.1 2.5-1.8 3.1-.5 7.6 1.3 10.1.8 1.2 1.8 2.6 3.1 2.5 1.3-.1 1.7-.8 3.2-.8s1.9.8 3.3.8c1.4 0 2.2-1.2 3-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.6-1-2.6-4ZM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4Z"/></svg><span><small>GET THEM ON THE</small>App Store</span></a>
+      </div>
       <a class="big ghost" href="#coming-soon">See what's coming</a>
     </div>
     <ul class="stats">
@@ -189,12 +194,12 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 20px}
 <a class="cell on" href="#knot-wizard" style="--i:2;--ac:#F4B740" aria-label="Knot Wizard: Untangle Puzzle"><img src="img/g/knot-wizard-icon.webp" alt="" width="128" height="128"><b>OUT NOW</b></a>
 <a class="cell" href="#nest-rows" style="--i:3;--ac:#FF8A3D" aria-label="Nest Rows: Owl Logic Puzzle"><img src="img/g/nest-rows-icon.webp" alt="" width="128" height="128"></a>
 <a class="cell" href="#pop-pile" style="--i:4;--ac:#FF6FB5" aria-label="Pop Pile: Toy Blast Puzzle"><img src="img/g/pop-pile-icon.webp" alt="" width="128" height="128"></a>
-<span class="cell brand half" style="--i:5" aria-hidden="true"></span>
+<span class="cell logo-cell" style="--i:5" aria-hidden="true"><svg viewBox="0 0 712 712"><rect x="10" y="10" width="128" height="128" rx="22" fill="none" stroke="#7A808A" stroke-width="20"/><rect x="198" y="10" width="128" height="128" rx="22" fill="none" stroke="#7A808A" stroke-width="20"/><rect x="386" y="10" width="128" height="128" rx="22" fill="none" stroke="#7A808A" stroke-width="20"/><path d="M702 42V116Q702 138 680 138H596L702 20Z" fill="#2EC4B6"/><rect x="574" y="10" width="128" height="128" rx="22" fill="none" stroke="#7A808A" stroke-width="20"/><rect x="10" y="198" width="128" height="128" rx="22" fill="none" stroke="#7A808A" stroke-width="20"/><rect x="198" y="198" width="128" height="128" rx="22" fill="none" stroke="#7A808A" stroke-width="20"/><path d="M514 230V304Q514 326 492 326H408L514 208Z" fill="#2EC4B6"/><rect x="386" y="198" width="128" height="128" rx="22" fill="none" stroke="#7A808A" stroke-width="20"/><rect x="564" y="188" width="148" height="148" rx="32" fill="#FF6F59"/><rect x="10" y="386" width="128" height="128" rx="22" fill="none" stroke="#7A808A" stroke-width="20"/><path d="M326 418V492Q326 514 304 514H220L326 396Z" fill="#2EC4B6"/><rect x="198" y="386" width="128" height="128" rx="22" fill="none" stroke="#7A808A" stroke-width="20"/><rect x="376" y="376" width="148" height="148" rx="32" fill="#FF6F59"/><rect x="564" y="376" width="148" height="148" rx="32" fill="#2EC4B6"/><path d="M138 606V680Q138 702 116 702H32L138 584Z" fill="#2EC4B6"/><rect x="10" y="574" width="128" height="128" rx="22" fill="none" stroke="#7A808A" stroke-width="20"/><rect x="188" y="564" width="148" height="148" rx="32" fill="#FF6F59"/><rect x="376" y="564" width="148" height="148" rx="32" fill="#2EC4B6"/><rect x="564" y="564" width="148" height="148" rx="32" fill="#FF6F59"/></svg></span>
 <a class="cell" href="#cushion-cats" style="--i:5;--ac:#FF9E7A" aria-label="Cushion Cats: Café Puzzle"><img src="img/g/cushion-cats-icon.webp" alt="" width="128" height="128"></a>
 <a class="cell" href="#if-it-fits" style="--i:6;--ac:#6CC6F0" aria-label="If It Fits: Cat Box Puzzle"><img src="img/g/if-it-fits-icon.webp" alt="" width="128" height="128"></a>
 <a class="cell" href="#clockwork-unwind" style="--i:7;--ac:#E0A33A" aria-label="Clockwork Unwind: 3D Puzzle"><img src="img/g/clockwork-unwind-icon.webp" alt="" width="128" height="128"></a>
 <a class="cell" href="#sandcastle-sweep" style="--i:8;--ac:#FFC94A" aria-label="Sandcastle Sweep: Sand Puzzle"><img src="img/g/sandcastle-sweep-icon.webp" alt="" width="128" height="128"></a>
-<span class="cell brand coral" style="--i:10" aria-hidden="true"></span>
+<a class="cell more" style="--i:10" href="#coming-soon"><span><i>+</i>more on the way</span></a>
 <a class="cell" href="#tea-garden-tiles" style="--i:9;--ac:#8FD18B" aria-label="Tea Garden Tiles: Calm Match"><img src="img/g/tea-garden-tiles-icon.webp" alt="" width="128" height="128"></a>
 <a class="cell" href="#sand-jars" style="--i:10;--ac:#E58BD8" aria-label="Sand Jars: Sand Sort Puzzle"><img src="img/g/sand-jars-icon.webp" alt="" width="128" height="128"></a>
 <a class="cell" href="#frost-swipe" style="--i:11;--ac:#9FDFFF" aria-label="Frost Swipe: Scrape &amp; Reveal"><img src="img/g/frost-swipe-icon.webp" alt="" width="128" height="128"></a>
@@ -395,8 +400,6 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 20px}
       const el = b.querySelector('[data-store="' + first + '"]');
       if (el) b.prepend(el);
     });
-    const cta = document.getElementById('heroCta');
-    cta.textContent = ios ? 'Play free on iPhone' : 'Play free on Android';
   }
 
   // icons in the hero grid hop now and then

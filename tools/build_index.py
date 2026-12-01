@@ -56,6 +56,9 @@ GP_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" 
 AS_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.1 2.5-1.8 3.1-.5 7.6 1.3 10.1.8 1.2 1.8 2.6 3.1 2.5 1.3-.1 1.7-.8 3.2-.8s1.9.8 3.3.8c1.4 0 2.2-1.2 3-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.6-1-2.6-4ZM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4Z"/></svg>'
 PLAY_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.9l10.4-6.5a1 1 0 0 0 0-1.8L9.5 4.6A1 1 0 0 0 8 5.5Z"/></svg>'
 
+# studio mark for the hero grid tile (same as the nav logo)
+MARK_SVG = '<svg viewBox="0 0 712 712"><rect x="10" y="10" width="128" height="128" rx="22" fill="none" stroke="#7A808A" stroke-width="20"/><rect x="198" y="10" width="128" height="128" rx="22" fill="none" stroke="#7A808A" stroke-width="20"/><rect x="386" y="10" width="128" height="128" rx="22" fill="none" stroke="#7A808A" stroke-width="20"/><path d="M702 42V116Q702 138 680 138H596L702 20Z" fill="#2EC4B6"/><rect x="574" y="10" width="128" height="128" rx="22" fill="none" stroke="#7A808A" stroke-width="20"/><rect x="10" y="198" width="128" height="128" rx="22" fill="none" stroke="#7A808A" stroke-width="20"/><rect x="198" y="198" width="128" height="128" rx="22" fill="none" stroke="#7A808A" stroke-width="20"/><path d="M514 230V304Q514 326 492 326H408L514 208Z" fill="#2EC4B6"/><rect x="386" y="198" width="128" height="128" rx="22" fill="none" stroke="#7A808A" stroke-width="20"/><rect x="564" y="188" width="148" height="148" rx="32" fill="#FF6F59"/><rect x="10" y="386" width="128" height="128" rx="22" fill="none" stroke="#7A808A" stroke-width="20"/><path d="M326 418V492Q326 514 304 514H220L326 396Z" fill="#2EC4B6"/><rect x="198" y="386" width="128" height="128" rx="22" fill="none" stroke="#7A808A" stroke-width="20"/><rect x="376" y="376" width="148" height="148" rx="32" fill="#FF6F59"/><rect x="564" y="376" width="148" height="148" rx="32" fill="#2EC4B6"/><path d="M138 606V680Q138 702 116 702H32L138 584Z" fill="#2EC4B6"/><rect x="10" y="574" width="128" height="128" rx="22" fill="none" stroke="#7A808A" stroke-width="20"/><rect x="188" y="564" width="148" height="148" rx="32" fill="#FF6F59"/><rect x="376" y="564" width="148" height="148" rx="32" fill="#2EC4B6"/><rect x="564" y="564" width="148" height="148" rx="32" fill="#FF6F59"/></svg>'
+
 
 def full(g):
     return f'{g["name"]}: {g["sub"]}'
@@ -124,9 +127,9 @@ def build():
     soon = [g for g in GAMES if g["status"] != "live"]
     # hero grid: 4x4 = 14 games + 2 brand cells (half teal, coral) like the studio mark
     cells = [grid_cell(g, i) for i, g in enumerate(GAMES)]
-    cells.insert(5, '<span class="cell brand half" style="--i:5" aria-hidden="true"></span>')
-    cells.insert(10, '<span class="cell brand coral" style="--i:10" aria-hidden="true"></span>')
-    tpl = (ROOT / "tools" / "index.template.html").read_text()
+    cells.insert(5, '<span class="cell logo-cell" style="--i:5" aria-hidden="true">' + MARK_SVG + '</span>')
+    cells.insert(10, '<a class="cell more" style="--i:10" href="#coming-soon"><span><i>+</i>more on the way</span></a>')
+    tpl = (ROOT / "tools" / "index.template.html").read_text().replace("GP_SVG", GP_SVG).replace("AS_SVG", AS_SVG)
     out = (tpl.replace("{{GRID}}", "\n".join(cells))
               .replace("{{LIVE}}", "".join(live_card(g) for g in live))
               .replace("{{SOON}}", "".join(soon_card(g) for g in soon))
