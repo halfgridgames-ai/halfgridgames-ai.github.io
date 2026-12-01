@@ -17,8 +17,7 @@ GAMES = [
   dict(id="studs-up", name="Studs Up", sub="Red Card Football", status="live", accent="#7BE34A", shots=3,
        moods="action", genre="Arcade football",
        desc="Crazy arcade football with no rules. Slide tackle anyone, flatten the ref, beat wild animal teams or play a friend 1v1 online.",
-       play=PLAY + "com.studsup.game", ios="https://apps.apple.com/app/id6829033071",
-       web="https://halfgridgames-ai.github.io/Studsup/"),
+       play=PLAY + "com.studsup.game", ios="https://apps.apple.com/app/id6829033071"),
   dict(id="marble-mayhem", name="Marble Mayhem", sub="Downhill Dash", status="live", accent="#B57CFF", shots=3,
        moods="action", genre="3D marble racing",
        desc="Roll, bump and boost your marble down 41 wild downhill tracks. Grand Prix cups, survival rounds and a daily race to win.",
@@ -78,9 +77,15 @@ def store_btn(g, store):
             f'data-goatcounter-title="{E(g["name"])}: {label}">{svg}<span><small>{top}</small>{label}</span></a>')
 
 
+def shot_h(gid, i):
+    from PIL import Image
+    with Image.open(ROOT / "img" / "g" / f"{gid}-{i}.webp") as im:
+        return round(im.height * 300 / im.width)
+
+
 def live_card(g):
     shots = "".join(
-        f'<img src="img/g/{g["id"]}-{i}.webp" alt="{E(g["name"])} screenshot {i}" width="300" height="533" loading="lazy">'
+        f'<img src="img/g/{g["id"]}-{i}.webp" alt="{E(g["name"])} screenshot {i}" width="300" height="{shot_h(g["id"], i)}" loading="lazy">'
         for i in range(1, g["shots"] + 1))
     web = ""
     if g.get("web"):
