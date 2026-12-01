@@ -114,7 +114,8 @@ h2{margin:0;font-weight:900;font-size:clamp(32px,4vw,48px);line-height:1.05;lett
 .btn.soonbtn{background:transparent;color:var(--muted);border:2px dashed var(--line);box-shadow:none;cursor:default}
 .btn.soonbtn:active{transform:none}
 .shots{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 14px;scrollbar-width:thin}
-.shots img{flex:0 0 calc((100% - 24px)/3);min-width:150px;aspect-ratio:300/533;height:auto;border-radius:18px;scroll-snap-align:start;box-shadow:0 10px 24px rgba(0,0,0,.35);border:3px solid #0a1422;background:var(--bg2)}
+.shots{align-items:flex-start}
+.shots img{flex:0 0 calc((100% - 24px)/3);min-width:150px;height:auto;border-radius:18px;scroll-snap-align:start;box-shadow:0 10px 24px rgba(0,0,0,.35);border:3px solid #0a1422;background:var(--bg2)}
 
 /* coming soon */
 .soon-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px}
@@ -137,7 +138,7 @@ h2{margin:0;font-weight:900;font-size:clamp(32px,4vw,48px);line-height:1.05;lett
 .tt .big{background:var(--ink);color:#0E1A2B;box-shadow:0 5px 0 #b9b3a7}
 .tt .big svg{width:22px;height:22px}
 .tt-art{display:flex;justify-content:center;gap:10px}
-.tt-art img{width:31%;max-width:130px;height:auto;aspect-ratio:300/533;object-fit:cover;border-radius:16px;border:3px solid #0a1422;transform:rotate(-6deg)}
+.tt-art img{width:31%;max-width:130px;height:auto;aspect-ratio:300/533;object-fit:cover;object-position:top;border-radius:16px;border:3px solid #0a1422;transform:rotate(-6deg)}
 .tt-art img:nth-child(2){transform:translateY(-16px)}
 .tt-art img:nth-child(3){transform:rotate(6deg)}
 footer{padding-block:40px calc(40px + env(safe-area-inset-bottom,0px));color:var(--muted);font-size:15px}
