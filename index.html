@@ -6,11 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>Half Grid Games · Free mobile games</title>
-<meta name="description" content="Free mobile games from Half Grid Games, a tiny indie studio. Out now: Studs Up: Red Card Football, Marble Mayhem: Downhill Dash, Knot Wizard: Untangle Puzzle. 11 more on the way.">
+<meta name="description" content="Free mobile games from Half Grid Games, a tiny indie studio. Out now: Studs Up: Red Card Football, Marble Mayhem: Downhill Dash, Knot Wizard: Untangle Puzzle. 14 more on the way.">
 <meta name="theme-color" content="#0E1A2B">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Half Grid Games · 14 free games">
-<meta property="og:description" content="Tiny studio, big fun. Studs Up: Red Card Football, Marble Mayhem: Downhill Dash, Knot Wizard: Untangle Puzzle are out now on the App Store and Google Play, with 11 more on the way.">
+<meta property="og:title" content="Half Grid Games · 17 free games">
+<meta property="og:description" content="Tiny studio, big fun. Studs Up: Red Card Football, Marble Mayhem: Downhill Dash, Knot Wizard: Untangle Puzzle are out now on the App Store and Google Play, with 14 more on the way.">
 <meta property="og:url" content="https://halfgridgames-ai.github.io/">
 <meta property="og:image" content="https://halfgridgames-ai.github.io/img/share.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -22,7 +22,7 @@
 <style>
 /* VOICE occasion: a games studio shop window, bright and bouncy
    IDEA the studio's 4x4 grid mark, filled with the real game icons like an arcade shelf
-   PICTURE hero grid of 14 game icons + 2 brand tiles that pop in and hop; tap one to jump to it
+   PICTURE hero grid of every game icon + brand tiles that pop in and hop; tap one to jump to it
    COLOUR night navy ground, brand teal + coral, sunny yellow, each game's own accent glow
    TYPE Nunito 900 display + Nunito text (the studio splash face)
    LAYOUT laptop: headline + CTA left, icon grid right; phone: headline, grid, CTA, then games stacked */
@@ -72,6 +72,7 @@ nav .get{background:var(--teal);color:#08201e;padding:9px 16px;border-radius:14p
 .cell b{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%) rotate(4deg);background:var(--teal);color:#08201e;font-size:clamp(9px,1vw,11px);font-weight:900;letter-spacing:.06em;padding:3px 8px;border-radius:99px;white-space:nowrap}
 .cell.logo-cell{background:#0a1422;display:grid;place-items:center;box-shadow:0 8px 0 rgba(0,0,0,.28),0 0 0 2px #4a5a70}
 .cell.logo-cell svg{width:70%;height:70%}
+.cell.brand-cell{background:var(--teal);box-shadow:0 8px 0 rgba(0,0,0,.28)}
 .cell.more{background:var(--coral);box-shadow:0 8px 0 rgba(0,0,0,.28);display:grid;place-items:center;text-align:center;text-decoration:none;color:#2a0d07;font-weight:900;line-height:1.05;font-size:clamp(13px,2.2vw,20px);padding:6px}
 .cell.more i{display:block;font-style:normal;font-size:1.9em;line-height:.9}
 .cell.hop img{animation:hop .6s cubic-bezier(.3,1.6,.5,1)}
@@ -184,7 +185,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 20px}
     </div>
     <ul class="stats">
       <li><b>3</b>out now</li>
-      <li><b>11</b>on the way</li>
+      <li><b>14</b>on the way</li>
       <li><b>£0</b>to play, always</li>
     </ul>
   </div>
@@ -205,6 +206,10 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 20px}
 <a class="cell" href="#frost-swipe" style="--i:11;--ac:#9FDFFF" aria-label="Frost Swipe: Scrape &amp; Reveal"><img src="img/g/frost-swipe-icon.webp" alt="" width="128" height="128"></a>
 <a class="cell" href="#ferry-jam" style="--i:12;--ac:#FF5F5F" aria-label="Ferry Jam: Car Park Puzzle"><img src="img/g/ferry-jam-icon.webp" alt="" width="128" height="128"></a>
 <a class="cell" href="#sheep-shift" style="--i:13;--ac:#A8E05F" aria-label="Sheep Shift: Herding Game"><img src="img/g/sheep-shift-icon.webp" alt="" width="128" height="128"></a>
+<a class="cell" href="#carousel-sort" style="--i:14;--ac:#FF7B9C" aria-label="Carousel Sort: Plush Puzzle"><img src="img/g/carousel-sort-icon.webp" alt="" width="128" height="128"></a>
+<a class="cell" href="#tidy-burrows" style="--i:15;--ac:#C9955B" aria-label="Tidy Burrows: Cosy Sort"><img src="img/g/tidy-burrows-icon.webp" alt="" width="128" height="128"></a>
+<a class="cell" href="#lock-loop" style="--i:16;--ac:#E8B44C" aria-label="Lock Loop: Vault Puzzle"><img src="img/g/lock-loop-icon.webp" alt="" width="128" height="128"></a>
+<span class="cell brand-cell" style="--i:19" aria-hidden="true"></span>
   </div>
 </div></header>
 
@@ -253,9 +258,9 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 20px}
       <img class="icon" src="img/g/knot-wizard-icon.webp" alt="Knot Wizard icon" width="96" height="96">
       <div><h3>Knot Wizard</h3><p class="sub">Untangle Puzzle</p></div>
     </div>
-    <p class="chips"><span>Free</span><span>Rope puzzle</span><span>iPhone</span></p>
+    <p class="chips"><span>Free</span><span>Rope puzzle</span><span>iPhone + Android</span></p>
     <p class="desc">A relaxing rope puzzle. Drag the pins until no rope crosses and find the secret pictures hidden in the knots.</p>
-    <div class="btns"><span class="btn gp soonbtn" data-store="gp" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.6c-.3.3-.5.8-.5 1.4v16c0 .6.2 1.1.5 1.4L13.3 12 4 2.6Zm10.4 10.5 2.6 2.6-10.6 6.1 8-8.7Zm0-2.2-8-8.7L17 8.3l-2.6 2.6Zm3.9 4 2.8-1.6c.8-.5.8-1.9 0-2.4l-2.8-1.6-2.8 2.8 2.8 2.8Z"/></svg><span><small>COMING SOON TO</small>Google Play</span></span><a class="btn ios" data-store="ios" href="https://apps.apple.com/app/id6829033479" data-goatcounter-click="knot-wizard-app-store" data-goatcounter-title="Knot Wizard: App Store"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.1 2.5-1.8 3.1-.5 7.6 1.3 10.1.8 1.2 1.8 2.6 3.1 2.5 1.3-.1 1.7-.8 3.2-.8s1.9.8 3.3.8c1.4 0 2.2-1.2 3-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.6-1-2.6-4ZM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4Z"/></svg><span><small>DOWNLOAD ON THE</small>App Store</span></a></div>
+    <div class="btns"><a class="btn gp" data-store="gp" href="https://play.google.com/store/apps/details?id=com.halfgridgames.knotwizard" data-goatcounter-click="knot-wizard-google-play" data-goatcounter-title="Knot Wizard: Google Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.6c-.3.3-.5.8-.5 1.4v16c0 .6.2 1.1.5 1.4L13.3 12 4 2.6Zm10.4 10.5 2.6 2.6-10.6 6.1 8-8.7Zm0-2.2-8-8.7L17 8.3l-2.6 2.6Zm3.9 4 2.8-1.6c.8-.5.8-1.9 0-2.4l-2.8-1.6-2.8 2.8 2.8 2.8Z"/></svg><span><small>GET IT ON</small>Google Play</span></a><a class="btn ios" data-store="ios" href="https://apps.apple.com/app/id6829033479" data-goatcounter-click="knot-wizard-app-store" data-goatcounter-title="Knot Wizard: App Store"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.1 2.5-1.8 3.1-.5 7.6 1.3 10.1.8 1.2 1.8 2.6 3.1 2.5 1.3-.1 1.7-.8 3.2-.8s1.9.8 3.3.8c1.4 0 2.2-1.2 3-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.6-1-2.6-4ZM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4Z"/></svg><span><small>DOWNLOAD ON THE</small>App Store</span></a></div>
   </div>
   <div class="shots" tabindex="0" aria-label="Knot Wizard screenshots"><img src="img/g/knot-wizard-1.webp" alt="Knot Wizard screenshot 1" width="300" height="533" loading="lazy"><img src="img/g/knot-wizard-2.webp" alt="Knot Wizard screenshot 2" width="300" height="533" loading="lazy"><img src="img/g/knot-wizard-3.webp" alt="Knot Wizard screenshot 3" width="300" height="533" loading="lazy"></div>
 </article>
@@ -281,7 +286,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 20px}
     <img class="icon" src="img/g/pop-pile-icon.webp" alt="Pop Pile icon" width="64" height="64" loading="lazy">
     <h3>Pop Pile<span>Toy Blast Puzzle</span></h3>
     <p>Pop matching toys, watch the whole pile tumble and free the kittens from their bubbles.</p>
-    <span class="pill">In testing</span>
+    <span class="pill">Launching soon</span>
   </div>
 </article>
 <article class="soon" id="cushion-cats" data-moods="cats brainy" style="--ac:#FF9E7A">
@@ -290,7 +295,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 20px}
     <img class="icon" src="img/g/cushion-cats-icon.webp" alt="Cushion Cats icon" width="64" height="64" loading="lazy">
     <h3>Cushion Cats<span>Café Puzzle</span></h3>
     <p>Every cat has a mood and every mood is a rule. Find the seat where each cat is happy.</p>
-    <span class="pill">In testing</span>
+    <span class="pill">Launching soon</span>
   </div>
 </article>
 <article class="soon" id="if-it-fits" data-moods="cats brainy" style="--ac:#6CC6F0">
@@ -299,7 +304,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 20px}
     <img class="icon" src="img/g/if-it-fits-icon.webp" alt="If It Fits icon" width="64" height="64" loading="lazy">
     <h3>If It Fits<span>Cat Box Puzzle</span></h3>
     <p>If it fits, it sits! Squish every soft, chonky cat into a box until the room is clear.</p>
-    <span class="pill">In testing</span>
+    <span class="pill">Launching soon</span>
   </div>
 </article>
 <article class="soon" id="clockwork-unwind" data-moods="chill brainy" style="--ac:#E0A33A">
@@ -308,7 +313,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 20px}
     <img class="icon" src="img/g/clockwork-unwind-icon.webp" alt="Clockwork Unwind icon" width="64" height="64" loading="lazy">
     <h3>Clockwork Unwind<span>3D Puzzle</span></h3>
     <p>Take apart golden clockwork machines piece by piece and find the treasure inside.</p>
-    <span class="pill">In testing</span>
+    <span class="pill">Launching soon</span>
   </div>
 </article>
 <article class="soon" id="sandcastle-sweep" data-moods="chill" style="--ac:#FFC94A">
@@ -317,7 +322,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 20px}
     <img class="icon" src="img/g/sandcastle-sweep-icon.webp" alt="Sandcastle Sweep icon" width="64" height="64" loading="lazy">
     <h3>Sandcastle Sweep<span>Sand Puzzle</span></h3>
     <p>Scoop colourful sand sculptures grain by grain and dig out the gold hidden inside.</p>
-    <span class="pill">In testing</span>
+    <span class="pill">Launching soon</span>
   </div>
 </article>
 <article class="soon" id="tea-garden-tiles" data-moods="chill brainy" style="--ac:#8FD18B">
@@ -353,7 +358,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 20px}
     <img class="icon" src="img/g/ferry-jam-icon.webp" alt="Ferry Jam icon" width="64" height="64" loading="lazy">
     <h3>Ferry Jam<span>Car Park Puzzle</span></h3>
     <p>Slide the cars out of the jam so the little red car catches the ferry. 200 harbour levels.</p>
-    <span class="pill">In the workshop</span>
+    <span class="pill">In testing</span>
   </div>
 </article>
 <article class="soon" id="sheep-shift" data-moods="action" style="--ac:#A8E05F">
@@ -362,6 +367,33 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 20px}
     <img class="icon" src="img/g/sheep-shift-icon.webp" alt="Sheep Shift icon" width="64" height="64" loading="lazy">
     <h3>Sheep Shift<span>Herding Game</span></h3>
     <p>Swipe the sheepdog, pen the flock and beat nightfall across meadows, cliffs and snow.</p>
+    <span class="pill">In testing</span>
+  </div>
+</article>
+<article class="soon" id="carousel-sort" data-moods="chill brainy" style="--ac:#FF7B9C">
+  <img class="peek" src="img/g/carousel-sort-1.webp" alt="Carousel Sort screenshot" width="300" height="533" loading="lazy">
+  <div class="soon-body">
+    <img class="icon" src="img/g/carousel-sort-icon.webp" alt="Carousel Sort icon" width="64" height="64" loading="lazy">
+    <h3>Carousel Sort<span>Plush Puzzle</span></h3>
+    <p>Send plush animals round the carousel and hop each one off at its own booth. 100 levels at the fair.</p>
+    <span class="pill">In testing</span>
+  </div>
+</article>
+<article class="soon" id="tidy-burrows" data-moods="chill" style="--ac:#C9955B">
+  <img class="peek" src="img/g/tidy-burrows-1.webp" alt="Tidy Burrows screenshot" width="300" height="533" loading="lazy">
+  <div class="soon-body">
+    <img class="icon" src="img/g/tidy-burrows-icon.webp" alt="Tidy Burrows icon" width="64" height="64" loading="lazy">
+    <h3>Tidy Burrows<span>Cosy Sort</span></h3>
+    <p>Tidy messy woodland burrows and pack every teacup, sock and teddy into the right basket.</p>
+    <span class="pill">In testing</span>
+  </div>
+</article>
+<article class="soon" id="lock-loop" data-moods="brainy" style="--ac:#E8B44C">
+  <img class="peek" src="img/g/lock-loop-1.webp" alt="Lock Loop screenshot" width="300" height="533" loading="lazy">
+  <div class="soon-body">
+    <img class="icon" src="img/g/lock-loop-icon.webp" alt="Lock Loop icon" width="64" height="64" loading="lazy">
+    <h3>Lock Loop<span>Vault Puzzle</span></h3>
+    <p>Turn the rings, line up every notch and crack 100 locks to free the key.</p>
     <span class="pill">In the workshop</span>
   </div>
 </article>
