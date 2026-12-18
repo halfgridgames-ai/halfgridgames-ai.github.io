@@ -26,18 +26,18 @@ GAMES = [
   dict(id="knot-wizard", name="Knot Wizard", sub="Untangle Puzzle", status="live", accent="#F4B740", shots=3,
        moods="chill brainy", genre="Rope puzzle",
        desc="A relaxing rope puzzle. Drag the pins until no rope crosses and find the secret pictures hidden in the knots.",
-       play=None, ios="https://apps.apple.com/app/id6829033479"),
+       play=PLAY + "com.halfgridgames.knotwizard", ios="https://apps.apple.com/app/id6829033479"),
   dict(id="nest-rows", name="Nest Rows", sub="Owl Logic Puzzle", status="Launching soon", accent="#FF8A3D",
        moods="brainy", desc="Seat every owl on the right branch, one clue at a time. No owls touching!"),
-  dict(id="pop-pile", name="Pop Pile", sub="Toy Blast Puzzle", status="In testing", accent="#FF6FB5",
+  dict(id="pop-pile", name="Pop Pile", sub="Toy Blast Puzzle", status="Launching soon", accent="#FF6FB5",
        moods="cats action", desc="Pop matching toys, watch the whole pile tumble and free the kittens from their bubbles."),
-  dict(id="cushion-cats", name="Cushion Cats", sub="Café Puzzle", status="In testing", accent="#FF9E7A",
+  dict(id="cushion-cats", name="Cushion Cats", sub="Café Puzzle", status="Launching soon", accent="#FF9E7A",
        moods="cats brainy", desc="Every cat has a mood and every mood is a rule. Find the seat where each cat is happy."),
-  dict(id="if-it-fits", name="If It Fits", sub="Cat Box Puzzle", status="In testing", accent="#6CC6F0",
+  dict(id="if-it-fits", name="If It Fits", sub="Cat Box Puzzle", status="Launching soon", accent="#6CC6F0",
        moods="cats brainy", desc="If it fits, it sits! Squish every soft, chonky cat into a box until the room is clear."),
-  dict(id="clockwork-unwind", name="Clockwork Unwind", sub="3D Puzzle", status="In testing", accent="#E0A33A",
+  dict(id="clockwork-unwind", name="Clockwork Unwind", sub="3D Puzzle", status="Launching soon", accent="#E0A33A",
        moods="chill brainy", desc="Take apart golden clockwork machines piece by piece and find the treasure inside."),
-  dict(id="sandcastle-sweep", name="Sandcastle Sweep", sub="Sand Puzzle", status="In testing", accent="#FFC94A",
+  dict(id="sandcastle-sweep", name="Sandcastle Sweep", sub="Sand Puzzle", status="Launching soon", accent="#FFC94A",
        moods="chill", desc="Scoop colourful sand sculptures grain by grain and dig out the gold hidden inside."),
   dict(id="tea-garden-tiles", name="Tea Garden Tiles", sub="Calm Match", status="In testing", accent="#8FD18B",
        moods="chill brainy", desc="Match pairs of painted tiles and grow a peaceful tea garden, one board at a time."),
@@ -45,10 +45,16 @@ GAMES = [
        moods="chill", desc="Pour real falling sand, sort every colour and fill souvenir bottles with sand art."),
   dict(id="frost-swipe", name="Frost Swipe", sub="Scrape & Reveal", status="In testing", accent="#9FDFFF",
        moods="chill", desc="Scrape frozen windows clear in five swipes and reveal the cosy scene behind."),
-  dict(id="ferry-jam", name="Ferry Jam", sub="Car Park Puzzle", status="In the workshop", accent="#FF5F5F",
+  dict(id="ferry-jam", name="Ferry Jam", sub="Car Park Puzzle", status="In testing", accent="#FF5F5F",
        moods="brainy", desc="Slide the cars out of the jam so the little red car catches the ferry. 200 harbour levels."),
-  dict(id="sheep-shift", name="Sheep Shift", sub="Herding Game", status="In the workshop", accent="#A8E05F",
+  dict(id="sheep-shift", name="Sheep Shift", sub="Herding Game", status="In testing", accent="#A8E05F",
        moods="action", desc="Swipe the sheepdog, pen the flock and beat nightfall across meadows, cliffs and snow."),
+  dict(id="carousel-sort", name="Carousel Sort", sub="Plush Puzzle", status="In testing", accent="#FF7B9C",
+       moods="chill brainy", desc="Send plush animals round the carousel and hop each one off at its own booth. 100 levels at the fair."),
+  dict(id="tidy-burrows", name="Tidy Burrows", sub="Cosy Sort", status="In testing", accent="#C9955B",
+       moods="chill", desc="Tidy messy woodland burrows and pack every teacup, sock and teddy into the right basket."),
+  dict(id="lock-loop", name="Lock Loop", sub="Vault Puzzle", status="In the workshop", accent="#E8B44C",
+       moods="brainy", desc="Turn the rings, line up every notch and crack 100 locks to free the key."),
 ]
 
 E = html.escape
@@ -125,10 +131,13 @@ def grid_cell(g, i):
 def build():
     live = [g for g in GAMES if g["status"] == "live"]
     soon = [g for g in GAMES if g["status"] != "live"]
-    # hero grid: 4x4 = 14 games + 2 brand cells (half teal, coral) like the studio mark
+    # hero grid: 4 wide; games + logo + 'more' tile, padded with teal brand tiles (half teal, coral) like the studio mark
     cells = [grid_cell(g, i) for i, g in enumerate(GAMES)]
     cells.insert(5, '<span class="cell logo-cell" style="--i:5" aria-hidden="true">' + MARK_SVG + '</span>')
     cells.insert(10, '<a class="cell more" style="--i:10" href="#coming-soon"><span><i>+</i>more on the way</span></a>')
+    # pad to a full row of 4 with plain studio-teal tiles, like the mark's filled squares
+    while len(cells) % 4:
+        cells.append(f'<span class="cell brand-cell" style="--i:{len(cells)}" aria-hidden="true"></span>')
     tpl = (ROOT / "tools" / "index.template.html").read_text().replace("GP_SVG", GP_SVG).replace("AS_SVG", AS_SVG)
     out = (tpl.replace("{{GRID}}", "\n".join(cells))
               .replace("{{LIVE}}", "".join(live_card(g) for g in live))

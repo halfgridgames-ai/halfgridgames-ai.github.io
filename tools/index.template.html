@@ -22,7 +22,7 @@
 <style>
 /* VOICE occasion: a games studio shop window, bright and bouncy
    IDEA the studio's 4x4 grid mark, filled with the real game icons like an arcade shelf
-   PICTURE hero grid of 14 game icons + 2 brand tiles that pop in and hop; tap one to jump to it
+   PICTURE hero grid of every game icon + brand tiles that pop in and hop; tap one to jump to it
    COLOUR night navy ground, brand teal + coral, sunny yellow, each game's own accent glow
    TYPE Nunito 900 display + Nunito text (the studio splash face)
    LAYOUT laptop: headline + CTA left, icon grid right; phone: headline, grid, CTA, then games stacked */
@@ -72,6 +72,7 @@ nav .get{background:var(--teal);color:#08201e;padding:9px 16px;border-radius:14p
 .cell b{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%) rotate(4deg);background:var(--teal);color:#08201e;font-size:clamp(9px,1vw,11px);font-weight:900;letter-spacing:.06em;padding:3px 8px;border-radius:99px;white-space:nowrap}
 .cell.logo-cell{background:#0a1422;display:grid;place-items:center;box-shadow:0 8px 0 rgba(0,0,0,.28),0 0 0 2px #4a5a70}
 .cell.logo-cell svg{width:70%;height:70%}
+.cell.brand-cell{background:var(--teal);box-shadow:0 8px 0 rgba(0,0,0,.28)}
 .cell.more{background:var(--coral);box-shadow:0 8px 0 rgba(0,0,0,.28);display:grid;place-items:center;text-align:center;text-decoration:none;color:#2a0d07;font-weight:900;line-height:1.05;font-size:clamp(13px,2.2vw,20px);padding:6px}
 .cell.more i{display:block;font-style:normal;font-size:1.9em;line-height:.9}
 .cell.hop img{animation:hop .6s cubic-bezier(.3,1.6,.5,1)}
