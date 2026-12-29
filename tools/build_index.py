@@ -31,14 +31,20 @@ GAMES = [
        moods="brainy", desc="Seat every owl on the right branch, one clue at a time. No owls touching!"),
   dict(id="pop-pile", name="Pop Pile", sub="Toy Blast Puzzle", status="Launching soon", accent="#FF6FB5",
        moods="cats action", desc="Pop matching toys, watch the whole pile tumble and free the kittens from their bubbles."),
-  dict(id="cushion-cats", name="Cushion Cats", sub="Café Puzzle", status="Launching soon", accent="#FF9E7A",
-       moods="cats brainy", desc="Every cat has a mood and every mood is a rule. Find the seat where each cat is happy."),
-  dict(id="if-it-fits", name="If It Fits", sub="Cat Box Puzzle", status="Launching soon", accent="#6CC6F0",
-       moods="cats brainy", desc="If it fits, it sits! Squish every soft, chonky cat into a box until the room is clear."),
+  dict(id="cushion-cats", name="Cushion Cats", sub="Café Puzzle", status="live", accent="#FF9E7A", shots=2,
+       moods="cats brainy", genre="Café logic puzzle",
+       desc="Every cat has a mood and every mood is a rule. Find the seat where each cat is happy.",
+       play=PLAY + "com.halfgridgames.cushioncats", ios=None),
+  dict(id="if-it-fits", name="If It Fits", sub="Cat Box Puzzle", status="live", accent="#6CC6F0", shots=2,
+       moods="cats brainy", genre="Cat box puzzle",
+       desc="If it fits, it sits! Squish every soft, chonky cat into a box until the room is clear.",
+       play=PLAY + "com.halfgridgames.ifitfits", ios=None),
   dict(id="clockwork-unwind", name="Clockwork Unwind", sub="3D Puzzle", status="Launching soon", accent="#E0A33A",
        moods="chill brainy", desc="Take apart golden clockwork machines piece by piece and find the treasure inside."),
-  dict(id="sandcastle-sweep", name="Sandcastle Sweep", sub="Sand Puzzle", status="Launching soon", accent="#FFC94A",
-       moods="chill", desc="Scoop colourful sand sculptures grain by grain and dig out the gold hidden inside."),
+  dict(id="sandcastle-sweep", name="Sandcastle Sweep", sub="Sand Puzzle", status="live", accent="#FFC94A", shots=2,
+       moods="chill", genre="Sand puzzle",
+       desc="Scoop colourful sand sculptures grain by grain and dig out the gold hidden inside.",
+       play=PLAY + "com.halfgridgames.sandcastlesweep", ios=None),
   dict(id="tea-garden-tiles", name="Tea Garden Tiles", sub="Calm Match", status="In testing", accent="#8FD18B",
        moods="chill brainy", desc="Match pairs of painted tiles and grow a peaceful tea garden, one board at a time."),
   dict(id="sand-jars", name="Sand Jars", sub="Sand Sort Puzzle", status="In testing", accent="#E58BD8",
@@ -100,7 +106,7 @@ def live_card(g):
       <img class="icon" src="img/g/{g["id"]}-icon.webp" alt="{E(g["name"])} icon" width="96" height="96">
       <div><h3>{E(g["name"])}</h3><p class="sub">{E(g["sub"])}</p></div>
     </div>
-    <p class="chips"><span>Free</span><span>{E(g["genre"])}</span><span>iPhone{" + Android" if g["play"] else ""}</span></p>
+    <p class="chips"><span>Free</span><span>{E(g["genre"])}</span><span>{" + ".join(x for x, u in (("iPhone", g["ios"]), ("Android", g["play"])) if u)}</span></p>
     <p class="desc">{E(g["desc"])}</p>
     <div class="btns">{store_btn(g, "gp")}{store_btn(g, "ios")}{web}</div>
   </div>
